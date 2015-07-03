@@ -4,11 +4,11 @@
 
 ![Overview of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/Overview.png)
 
-## Architecture of BLIA
+## Architectural Design of BLIA
+
+## Analysis of BLIA
 
 ## How to use
 
-## Dataset
-
-## Resultset
+## Dataset and Resultset
 
