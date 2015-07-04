@@ -1,6 +1,6 @@
 ## BLIA - Bug Localization with Integrated Analysis
 * [Introduction](https://github.com/klausyoum/BLIA/wiki#introduction)
-* [Analysis of BLIA](https://github.com/klausyoum/BLIA/wiki#analysis-of-blia)
+* [Analysis Flow of BLIA](https://github.com/klausyoum/BLIA/wiki#analysis-flow-of-blia)
 * [Architectural Design of BLIA](https://github.com/klausyoum/BLIA/wiki#architectural-design-of-blia)
 * [How to use](https://github.com/klausyoum/BLIA/wiki#how-to-use)
 * [Dataset and Resultset](https://github.com/klausyoum/BLIA/wiki#dataset-and-resultset)
@@ -26,7 +26,7 @@ The contributions of our research is as follows:
 
 _Keywords: bug localization; fault localization; information retrieval; bug report; stack traces; code change history_
 
-## Analysis of BLIA
+## Analysis Flow of BLIA
 ![Analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlow.png)
 Above analysis flow diagram presents the overall analysis flow of BLIA for bug localization. We build our techniques based on utilizing rVSM as an IR model and similar bug report analysis of [BugLocator](https://code.google.com/p/bugcenter/wiki/BugLocator). We perform integrated analysis with structured information of source files, analysis of stack traces in bug reports and analysis of commit log messages.
 
