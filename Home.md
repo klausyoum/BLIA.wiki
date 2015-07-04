@@ -29,6 +29,10 @@ Above analysis flow diagram presents the overall analysis flow of BLIA for bug l
 Above architectural design of BLIA shows layers of architectural design that portrays the relationship among the analysis modules of BLIA. Using modules in the index layer, we parse the terms of source files, bug reports and commit log messages. We create vectors for each source file and bug report. We then save the data DB through the data layer. The [H2 database](http://www.h2database.com/html/main.html), which is embedded, lightweight and does not require installation is used for BLIA to manage indexed data and analyze data. We send a query, which is processed from the bug report to the structured information of the source files index to analyze the relevance score (_**StructVsmScore**_) between bug report and each source file. We then analyze similar fixed bug reports of the new bug report. If similar bug reports are found, the similarity score (_**SimiBugScore**_) of each fixed file is calculated. If stack traces are in the new bug report, we extract source file information from stack traces in the new bug report. We then analyze the suspicious score (_**StraceScore**_) of extracted source files. Additionally, we search related commit log messages and committed files, which have been recently submitted, before reporting the new bug repot In an SCM. Then we make a calculated score (_**CommScore**_) of committed files. The above analyzed four scores are integrated with three control parameters to calculate the final ranked suspicious score of each source files to localize defects of the new bug report. We present a detailed algorithm of each analysis module of BLIA in consecutive order from the next subsection.
 
 ## How to use
+_**Will be updated.**_
 
 ## Dataset and Resultset
-
+### Dataset
+We perform experiments on three open source projects, namely AspectJ, SWT  and ZXing. Eclipse is additional target project to extend our approach. The dataset is available at [Download dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0).
+### Resultset
+Our experiments results of three open source projects are available at [Download resultset link](https://www.dropbox.com/s/jtbotvrhbunqe4n/Resultset.zip?dl=0).
