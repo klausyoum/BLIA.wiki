@@ -28,6 +28,3 @@ BLIA is a statically integrated analysis approach of IR-based bug localization b
 
 ## Dataset and Resultset
 
-## Other References
- * BugLocator - 
- * BRTracer - 
