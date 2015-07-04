@@ -1,7 +1,7 @@
 ## BLIA - Bug Localization with Integrated Analysis
 * [Introduction](https://github.com/klausyoum/BLIA/wiki#introduction)
-* [Architectural Design of BLIA](https://github.com/klausyoum/BLIA/wiki#architectural-design-of-blia)
 * [Analysis of BLIA](https://github.com/klausyoum/BLIA/wiki#analysis-of-blia)
+* [Architectural Design of BLIA](https://github.com/klausyoum/BLIA/wiki#architectural-design-of-blia)
 * [How to use](https://github.com/klausyoum/BLIA/wiki#how-to-use)
 * [Dataset and Resultset](https://github.com/klausyoum/BLIA/wiki#dataset-and-resultset)
 
@@ -14,15 +14,19 @@ Analyzable inputs to improve accuracy for IR-based bug localization as follows:
 * Similar fixed bug reports
 * Source code change history (Commit message)
 
-**BLIA** is a **statically integrated analysis approach of IR-based bug localization by utilizing texts and stack traces in bug reports, structured information of source files, and source code change histories.**  We developed our technique based on above analyzable factors from the process for handling bug reports and from previous approaches. It is a prototyping tool for research on locating the suspicious source code files that need to be fixed in order to fix a bug.
+**BLIA is a statically integrated analysis approach of IR-based bug localization by utilizing texts and stack traces in bug reports, structured information of source files, and source code change histories.**  We developed our technique based on above analyzable factors from the process for handling bug reports and from previous approaches. It is a prototyping tool for research on locating the suspicious source code files that need to be fixed in order to fix a bug.
 
 ![Overview of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/Overview.png)
 
-## Architectural Design of BLIA
-![Architectural Design of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/ArchDesign.png)
+_Keywords: bug localization; fault localization; information retrieval; bug report; stack traces; code change history_
 
 ## Analysis of BLIA
 ![Analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlow.png)
+Above analysis flow diagram presents the overall analysis flow of BLIA for bug localization. We build our techniques based on utilizing rVSM as an IR model and similar bug report analysis of [BugLocator](https://code.google.com/p/bugcenter/wiki/BugLocator). We perform integrated analysis with structured information of source files, analysis of stack traces in bug reports and analysis of commit log messages.
+
+## Architectural Design of BLIA
+![Architectural Design of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/ArchDesign.png)
+Above architectural design of BLIA shows layers of architectural design that portrays the relationship among the analysis modules of BLIA. Using modules in the index layer, we parse the terms of source files, bug reports and commit log messages. We create vectors for each source file and bug report. We then save the data DB through the data layer. The [H2 database](http://www.h2database.com/html/main.html), which is embedded, lightweight and does not require installation is used for BLIA to manage indexed data and analyze data. We send a query, which is processed from the bug report to the structured information of the source files index to analyze the relevance score (StructVsmScore) between bug report and each source file. We then analyze similar fixed bug reports of the new bug report. If similar bug reports are found, the similarity score (SimiBugScore) of each fixed file is calculated. If stack traces are in the new bug report, we extract source file information from stack traces in the new bug report. We then analyze the suspicious score (StraceScore) of extracted source files. Additionally, we search related commit log messages and committed files, which have been recently submitted, before reporting the new bug repot In an SCM. Then we make a calculated score (CommScore) of committed files. The above analyzed four scores are integrated with three control parameters to calculate the final ranked suspicious score of each source files to localize defects of the new bug report. We present a detailed algorithm of each analysis module of BLIA in consecutive order from the next subsection.
 
 ## How to use
 
