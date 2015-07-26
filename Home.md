@@ -50,29 +50,46 @@ Above architectural design of BLIA shows layers of architectural design that por
  - ZXing: git clone https://github.com/zxing/zxing.git
 
 ### Execution and experiments
-1. Check blp.properties and modify
+1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment.
 
-` # Target product to run BLIA
+```
+# Target product to run BLIA
 # Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
-TARGET_PRODUCT=SWT
+TARGET_PRODUCT=ZXING
 
 # Execution configurations
 WORK_DIR=./tmp
 THREAD_COUNT=10
 OUTPUT_FILE=../Results/output.txt
 			
-# For AspectJ
-ASPECTJ_PRODUCT=aspectj
-ASPECTJ_SOURCE_DIR=C:/Workspace/Dataset/org.aspectj-1_5_3_final
-ASPECTJ_ALPHA=0.2
-ASPECTJ_BETA=0.3
-ASPECTJ_PAST_DAYS=90
-ASPECTJ_REPO_DIR=C:/GitRepo/org.aspectj/.git
-ASPECTJ_BUG_REPO_FILE=C:/Workspace/BLIA/data/AspectJBugRepository.xml
-ASPECTJ_COMMIT_SINCE=2002-07-01
-ASPECTJ_COMMIT_UNTIL=2008-12-15
-ASPECTJ_CANDIDATE_LIMIT_RATE=0.1`
-
+# For Zxing
+ZXING_PRODUCT=zxing
+ZXING_SOURCE_DIR=C:/Workspace/Dataset/ZXing-1.6
+ZXING_ALPHA=0.2
+ZXING_BETA=0.2
+ZXING_PAST_DAYS=15
+ZXING_REPO_DIR=C:/GitRepo/zxing/.git
+ZXING_BUG_REPO_FILE=./data/ZXingBugRepository.xml
+ZXING_COMMIT_SINCE=2010-03-01
+ZXING_COMMIT_UNTIL=2010-09-30
+ZXING_CANDIDATE_LIMIT_RATE=0.1
+```
+2. Execute the main() function of edu.skku.selab.blp.BLP
+3. If you want to run BLIA with variable parameters conditions, you can use verifyEvaluateBLIA~() in edu.skku.selab.blp.evaluation.EvaluatorTest.
+4. To check the result of BLIA's execution, run H2 Console. Then connect the DB.
+ - Driver class: org.h2.Driver
+ - JDBC URL
+   - evaluation: jdbc:h2:file:[Enter the path of BLIA project]\db\evaluation
+   - aspectj: jdbc:h2:file:[Enter the path of BLIA project]\db\aspectj
+   - eclipse: jdbc:h2:file:[Enter the path of BLIA project]\db\eclipse
+   - swt: jdbc:h2:file:[Enter the path of BLIA project]\db\swt
+   - zxing: jdbc:h2:file:[Enter the path of BLIA project]\db\zxing
+ - User name: sa
+ - Password: Nothing. Be EMTPY.
+5. After connecting of evaluation DB, you can find the evaluation result of BLIA. And DB of the project includes detailed analyzed data from source files, bug repository, and commit history. You can refer to DB schema design in **doc** directory.
+'''
+SELECT * FROM EXP_INFO 
+'''
 
 ## Dataset and Resultset
 ### Dataset
