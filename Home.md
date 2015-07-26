@@ -50,9 +50,9 @@ Above architectural design of BLIA shows layers of architectural design that por
  - ZXing: git clone https://github.com/zxing/zxing.git
 
 ### Execution and experiments
-1. Check blp.properties and modify 
+1. Check blp.properties and modify
 
-| # Target product to run BLIA
+` # Target product to run BLIA
 # Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
 TARGET_PRODUCT=SWT
 
@@ -71,7 +71,8 @@ ASPECTJ_REPO_DIR=C:/GitRepo/org.aspectj/.git
 ASPECTJ_BUG_REPO_FILE=C:/Workspace/BLIA/data/AspectJBugRepository.xml
 ASPECTJ_COMMIT_SINCE=2002-07-01
 ASPECTJ_COMMIT_UNTIL=2008-12-15
-ASPECTJ_CANDIDATE_LIMIT_RATE=0.1 |
+ASPECTJ_CANDIDATE_LIMIT_RATE=0.1`
+
 
 ## Dataset and Resultset
 ### Dataset
