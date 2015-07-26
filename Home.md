@@ -50,7 +50,6 @@ Above architectural design of BLIA shows layers of architectural design that por
  - ZXing: git clone https://github.com/zxing/zxing.git
 
 ### Execution and experiments
-1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment. Refer to the following sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditioned tests.
 ```
 # Target product to run BLIA
 # Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
@@ -73,6 +72,7 @@ ZXING_COMMIT_SINCE=2010-03-01
 ZXING_COMMIT_UNTIL=2010-09-30
 ZXING_CANDIDATE_LIMIT_RATE=0.1
 ```
+1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment. Refer to the above sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditioned tests.
 2. Execute the main() function of edu.skku.selab.blp.BLP
 3. If you want to run BLIA with variable parameters conditions, you can use verifyEvaluateBLIA~() in edu.skku.selab.blp.evaluation.EvaluatorTest.
 4. To check the result of BLIA's execution, run H2 Console. Then connect the DB.
