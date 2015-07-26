@@ -41,8 +41,8 @@ Above architectural design of BLIA shows layers of architectural design that por
 
 ### Preparation
 1. Install H2 database engine - http://www.h2database.com/html/main.html
-2. Create a local repository by running "git clone https://github.com/klausyoum/BLIA.wiki.git"
-3. Download [dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0) then extract them.
+2. Create a local repository by running "git clone https://github.com/klausyoum/BLIA.git"
+3. Make a dataset directory. Download [dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0) then extract them.
 4. Make a repository directory(e.g. C:\GitRepo) to create the repository of target projects by using git command.
  - AspectJ: git clone http://git.eclipse.org/gitroot/aspectj/org.aspectj.git
  - Eclipse: git clone http://git.eclipse.org/gitroot/platform/eclipse.platform.git
@@ -50,7 +50,7 @@ Above architectural design of BLIA shows layers of architectural design that por
  - ZXing: git clone https://github.com/zxing/zxing.git
 
 ### Execution and experiments
-1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment.
+1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment. Refer to the following sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditioned tests.
 
 ```
 # Target product to run BLIA
