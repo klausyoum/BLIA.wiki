@@ -35,7 +35,43 @@ Above analysis flow diagram presents the overall analysis flow of BLIA for bug l
 Above architectural design of BLIA shows layers of architectural design that portrays the relationship among the analysis modules of BLIA. Using modules in the index layer, we parse the terms of source files, bug reports and commit log messages. We create vectors for each source file and bug report. We then save the data DB through the data layer. The [H2 database](http://www.h2database.com/html/main.html), which is embedded, lightweight and does not require installation is used for BLIA to manage indexed data and analyze data. We send a query, which is processed from the bug report to the structured information of the source files index to analyze the relevance score (_**StructVsmScore**_) between bug report and each source file. We then analyze similar fixed bug reports of the new bug report. If similar bug reports are found, the similarity score (_**SimiBugScore**_) of each fixed file is calculated. If stack traces are in the new bug report, we extract source file information from stack traces in the new bug report. We then analyze the suspicious score (_**StraceScore**_) of extracted source files. Additionally, we search related commit log messages and committed files, which have been recently submitted, before reporting the new bug repot In an SCM. Then we make a calculated score (_**CommScore**_) of committed files. The above analyzed four scores are integrated with three control parameters to calculate the final ranked suspicious score of each source files to localize defects of the new bug report. We present a detailed algorithm of each analysis module of BLIA in consecutive order from the next subsection.
 
 ## How to use
-_**Will be updated.**_
+### Development Environment
+* OS: Windows 7 ONLY
+* IDE: Eclipse Luna + JDK 1.7 or above.
+
+### Preparation
+1. Install H2 database engine - http://www.h2database.com/html/main.html
+2. Create a local repository by running "git clone https://github.com/klausyoum/BLIA.wiki.git"
+3. Download [dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0) then extract them.
+4. Make a repository directory(e.g. C:\GitRepo) to create the repository of target projects by using git command.
+ - AspectJ: git clone http://git.eclipse.org/gitroot/aspectj/org.aspectj.git
+ - Eclipse: git clone http://git.eclipse.org/gitroot/platform/eclipse.platform.git
+ - SWT: git clone http://git.eclipse.org/gitroot/platform/eclipse.platform.swt.git
+ - ZXing: git clone https://github.com/zxing/zxing.git
+
+### Execution and experiments
+1. Check blp.properties and modify 
+
+| # Target product to run BLIA
+# Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
+TARGET_PRODUCT=SWT
+
+# Execution configurations
+WORK_DIR=./tmp
+THREAD_COUNT=10
+OUTPUT_FILE=../Results/output.txt
+			
+# For AspectJ
+ASPECTJ_PRODUCT=aspectj
+ASPECTJ_SOURCE_DIR=C:/Workspace/Dataset/org.aspectj-1_5_3_final
+ASPECTJ_ALPHA=0.2
+ASPECTJ_BETA=0.3
+ASPECTJ_PAST_DAYS=90
+ASPECTJ_REPO_DIR=C:/GitRepo/org.aspectj/.git
+ASPECTJ_BUG_REPO_FILE=C:/Workspace/BLIA/data/AspectJBugRepository.xml
+ASPECTJ_COMMIT_SINCE=2002-07-01
+ASPECTJ_COMMIT_UNTIL=2008-12-15
+ASPECTJ_CANDIDATE_LIMIT_RATE=0.1 |
 
 ## Dataset and Resultset
 ### Dataset
