@@ -5,6 +5,10 @@
 * [How to use](https://github.com/klausyoum/BLIA/wiki#how-to-use)
 * [Dataset and Resultset](https://github.com/klausyoum/BLIA/wiki#dataset-and-resultset)
 
+***
+
+_If you are interested in BLIA and any questions, please create a issue at https://github.com/klausyoum/BLIA/issues then it will be sent to authors of BLIA._
+
 ## Introduction
 
 Developers generally trace the location of buggy source files based on contents in bug reports. Contents of bug reports include reported date, scenario when error case occurs, product version and other fields. When an exception occurs, the user submits a bug report with stack traces. Developers grasp the bug scenario then find the suspicious source files, which include the main words in the bug report. Stack traces are a critical clue to localizing buggy source files and lines. The code line can be traced by finding the method names or class names in the bug report. In addition, similar bug reports, which have been fixed, are also good hints for finding defects. If developers find similar bug reports in a bug/issue management system, the fixed files of similar bug reports are suspicious candidates for a new bug report. Developers search commit logs as source code change history in a SCM system to find related recent changes to affect new bugs.
@@ -102,5 +106,3 @@ We perform experiments on three open source projects, namely AspectJ, SWT  and Z
 
 ### Resultset
 Our empirical experiments results of three open source projects are available at [Download resultset link](https://www.dropbox.com/s/jtbotvrhbunqe4n/Resultset.zip?dl=0).
-
-* If you are interested in BLIA and any questions, please create a issue at https://github.com/klausyoum/BLIA/issues
