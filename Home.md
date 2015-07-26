@@ -40,7 +40,7 @@ Above architectural design of BLIA shows layers of architectural design that por
 * IDE: Eclipse Luna + JDK 1.7 or above.
 
 ### Preparation
-1. Install H2 database engine - http://www.h2database.com/html/main.html
+1. Install **H2** database engine - http://www.h2database.com/html/main.html
 2. Create a local repository by running "git clone https://github.com/klausyoum/BLIA.git"
 3. Make a dataset directory. Download [dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0) then extract them.
 4. Make a repository directory(e.g. C:\GitRepo) to create the repository of target projects by using git command.
@@ -72,23 +72,23 @@ ZXING_COMMIT_SINCE=2010-03-01
 ZXING_COMMIT_UNTIL=2010-09-30
 ZXING_CANDIDATE_LIMIT_RATE=0.1
 ```
-1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment. Refer to the above sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditional tests.
-2. Execute the main() function of edu.skku.selab.blp.BLP
-3. If you want to run BLIA with variable parameters conditions, you can use verifyEvaluateBLIA~() in edu.skku.selab.blp.evaluation.EvaluatorTest.
+1. Check **blp.properties** and **SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment.** Refer to the above sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditional tests.
+2. Execute the **main()** function of **edu.skku.selab.blp.BLP**
+3. If you want to run BLIA with variable parameters conditions, you can use **verifyEvaluateBLIAxxx()** in **edu.skku.selab.blp.evaluation.EvaluatorTest**.
 4. To check the result of BLIA's execution, run H2 Console. Then connect the DB.
- - Driver class: org.h2.Driver
- - JDBC URL
-   - evaluation: jdbc:h2:file:[Enter the path of BLIA project]\db\evaluation
-   - aspectj: jdbc:h2:file:[Enter the path of BLIA project]\db\aspectj
-   - eclipse: jdbc:h2:file:[Enter the path of BLIA project]\db\eclipse
-   - swt: jdbc:h2:file:[Enter the path of BLIA project]\db\swt
-   - zxing: jdbc:h2:file:[Enter the path of BLIA project]\db\zxing
- - User name: sa
- - Password: Nothing. Be EMTPY.
-5. After connecting of evaluation DB, you can find the evaluation result of BLIA. And DB of the project includes detailed analyzed data from source files, bug repository, and commit history. You can refer to DB schema design in **doc** directory.
-'''
+ * Driver class: **org.h2.Driver**
+ * JDBC URL
+    - evaluation: **jdbc:h2:file:[Enter the path of BLIA project]\db\evaluation**
+    - aspectj: **jdbc:h2:file:[Enter the path of BLIA project]\db\aspectj**
+    - eclipse: **jdbc:h2:file:[Enter the path of BLIA project]\db\eclipse**
+    - swt: **jdbc:h2:file:[Enter the path of BLIA project]\db\swt**
+    - zxing: **jdbc:h2:file:[Enter the path of BLIA project]\db\zxing**
+ * User name: **sa**
+ * Password: _Nothing. Be EMTPY._
+5. After connecting of evaluation DB, you can find the evaluation result of BLIA. And DB of the project includes detailed analyzed data from source files, bug repository, and commit history. You can refer to DB schema design document in **doc** directory.
+```
 SELECT * FROM EXP_INFO 
-'''
+```
 
 ## Dataset and Resultset
 ### Dataset
