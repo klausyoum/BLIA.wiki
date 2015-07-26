@@ -51,7 +51,6 @@ Above architectural design of BLIA shows layers of architectural design that por
 
 ### Execution and experiments
 1. Check blp.properties and SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment. Refer to the following sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditioned tests.
-
 ```
 # Target product to run BLIA
 # Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
