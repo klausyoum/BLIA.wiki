@@ -98,10 +98,10 @@ SELECT * FROM EXP_INFO
 ### Dataset
 We perform experiments on three open source projects, namely AspectJ, SWT  and ZXing. (Eclipse is additional target project to extend our approach.) The dataset is available at [Download dataset link](https://www.dropbox.com/sh/bpkftnhrxicv091/AAA8A_zf_43Rl-aCqDW8QDvha?dl=0).
 
-| Project | Description | Period (Used source version) | #Bugs | #Source Files |
+| Project | Description | Period of registered bugs (Used source version) | #Bugs | #Source Files |
 | --------|-------------|------------------------------|-------|---------------|
-| AspectJ | Aspect-oriented extension to Java | 07/2002~12/2008 (org.aspectj-1_5_3_final) | 284 | 5188 |
-| SWT | Widget toolkit for Java | 04/2002~10/2010 (swt-3.659) | 98 | 738 |
+| AspectJ | Aspect-oriented extension to Java | 12/2002~07/2007 (org.aspectj-1_5_3_final) | 284 | 5188 |
+| SWT | Widget toolkit for Java | 04/2002~12/2005 (swt-3.659) | 98 | 738 |
 | ZXing | Barcode image processing library | 03/2010~09/2010 (Zxing-1.6) | 20 | 391 |
 
 ### Resultset
