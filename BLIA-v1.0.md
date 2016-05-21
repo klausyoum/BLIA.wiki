@@ -1,4 +1,4 @@
-## BLIA - Bug Localization using Integrated Analysis
+## BLIA v1.0 - Bug Localization using Integrated Analysis
 * [Introduction](https://github.com/klausyoum/BLIA/wiki#introduction)
 * [Analysis Flow of BLIA](https://github.com/klausyoum/BLIA/wiki#analysis-flow-of-blia)
 * [Architectural Design of BLIA](https://github.com/klausyoum/BLIA/wiki#architectural-design-of-blia)
