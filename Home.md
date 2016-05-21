@@ -22,7 +22,7 @@ Analyzable inputs to improve accuracy for IR-based bug localization as follows:
 
 The contributions of our research is as follows:
 
-1. A new IR-based bug localization approach whose name is BLIA, which stands for Bug Localization with Integrated Analysis.
+1. A new IR-based bug localization approach whose name is BLIA, which stands for Bug Localization using Integrated Analysis.
 2. The optimized range of parameters which controls the influence rate of each piece of information analyzed.
 3. An approach that analyzes only high similarity ranked source files to reduce computing time effectively without decreasing accuracy.
 
