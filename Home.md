@@ -28,7 +28,7 @@ The contributions of our research is as follows:
 
 ![Overview of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/Overview.png)
 
-_Keywords: bug localization; fault localization; information retrieval; bug report; stack traces; code change history_
+_Keywords: bug localization; information retrieval; bug report; stack traces; code change history, method analysis_
 
 ## Analysis Flow of BLIA
 ![Analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlow.png)
