@@ -20,7 +20,7 @@ Analyzable inputs to improve accuracy for IR-based bug localization as follows:
 
 **BLIA is a statically integrated analysis approach of IR-based bug localization by utilizing texts and stack traces in bug reports, structured information of source files, and source code change histories.**  We developed our technique based on above analyzable factors from the process for handling bug reports and from previous approaches. It is a prototyping tool for research on locating the suspicious source code files that need to be fixed in order to fix a bug.
 
-The contributions of our research is as follows:
+The contributions of our research are as follows:
 
 1. A new IR-based bug localization approach whose name is BLIA, which stands for Bug Localization using Integrated Analysis.
 2. The optimized range of parameters which controls the influence rate of each piece of information analyzed.
