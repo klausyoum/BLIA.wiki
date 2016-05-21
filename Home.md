@@ -40,8 +40,8 @@ Above architectural design of BLIA shows layers of architectural design that por
 
 ## How to use
 ### Development Environment
-* OS: Windows 7 ONLY
-* IDE: Eclipse Luna + JDK 1.7 or above.
+* OS: OS X EI Captian v10.11.4
+* IDE: Eclipse Mars + JDK 1.7 or above.
 
 ### Preparation
 1. Install **H2** database engine - http://www.h2database.com/html/main.html
