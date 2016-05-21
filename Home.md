@@ -35,10 +35,12 @@ The contributions of our research are as follows:
 _Keywords: bug localization; information retrieval; bug report; stack traces; code change history, method analysis_
 
 ## Analysis Flow of BLIA
+
 ![File level's analysis flow of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForFileLevel-v1.5.png)
--> (a) File level's analysis flow of BLIA <-
+(a) File level's analysis flow of BLIA
+
 ![Method level's analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForMethodLevel-v1.5.png)
--> (b) Method level's analysis flow of BLIA <-
+(b) Method level's analysis flow of BLIA
 
 Above analysis flow diagram presents the overall analysis flow of BLIA for bug localization. We build our techniques based on utilizing rVSM as an IR model and similar bug report analysis of [BugLocator](https://code.google.com/p/bugcenter/wiki/BugLocator). We perform integrated analysis with structured information of source files, analysis of stack traces in bug reports and analysis of commit log messages.
 
