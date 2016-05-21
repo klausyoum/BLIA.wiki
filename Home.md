@@ -26,16 +26,17 @@ The contributions of our research is as follows:
 2. The optimized range of parameters which controls the influence rate of each piece of information analyzed.
 3. An approach that analyzes only high similarity ranked source files to reduce computing time effectively without decreasing accuracy.
 
-![Overview of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/Overview.png)
+![Overview of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/Overview-v1.5.png)
 
 _Keywords: bug localization; information retrieval; bug report; stack traces; code change history, method analysis_
 
 ## Analysis Flow of BLIA
-![Analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlow.png)
+![File level's analysis flow of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForFileLevel-v1.5.png)
+![Method level's analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForMethodLevel-v1.5.png)
 Above analysis flow diagram presents the overall analysis flow of BLIA for bug localization. We build our techniques based on utilizing rVSM as an IR model and similar bug report analysis of [BugLocator](https://code.google.com/p/bugcenter/wiki/BugLocator). We perform integrated analysis with structured information of source files, analysis of stack traces in bug reports and analysis of commit log messages.
 
 ## Architectural Design of BLIA
-![Architectural Design of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/ArchDesign.png)
+![Architectural Design of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/ArchDesign-v1.5.png)
 Above architectural design of BLIA shows layers of architectural design that portrays the relationship among the analysis modules of BLIA. Using modules in the index layer, we parse the terms of source files, bug reports and commit log messages. We create vectors for each source file and bug report. We then save the data DB through the data layer. The [H2 database](http://www.h2database.com/html/main.html), which is embedded, lightweight and does not require installation is used for BLIA to manage indexed data and analyze data. We send a query, which is processed from the bug report to the structured information of the source files index to analyze the relevance score (_**StructVsmScore**_) between bug report and each source file. We then analyze similar fixed bug reports of the new bug report. If similar bug reports are found, the similarity score (_**SimiBugScore**_) of each fixed file is calculated. If stack traces are in the new bug report, we extract source file information from stack traces in the new bug report. We then analyze the suspicious score (_**StraceScore**_) of extracted source files. Additionally, we search related commit log messages and committed files, which have been recently submitted, before reporting the new bug repot In an SCM. Then we make a calculated score (_**CommScore**_) of committed files. The above analyzed four scores are integrated with three control parameters to calculate the final ranked suspicious score of each source files to localize defects of the new bug report. We present a detailed algorithm of each analysis module of BLIA in consecutive order from the next subsection.
 
 ## How to use
