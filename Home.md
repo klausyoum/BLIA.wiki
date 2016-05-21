@@ -36,13 +36,13 @@ _Keywords: bug localization; information retrieval; bug report; stack traces; co
 
 ## Analysis Flow of BLIA
 
-![File level's analysis flow of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForFileLevel-v1.5.png)
 (a) File level's analysis flow of BLIA
+![File level's analysis flow of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForFileLevel-v1.5.png)
 
-![Method level's analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForMethodLevel-v1.5.png)
 (b) Method level's analysis flow of BLIA
+![Method level's analysis of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/AnalysisFlowForMethodLevel-v1.5.png)
 
-Above analysis flow diagram presents the overall analysis flow of BLIA for bug localization. We build our techniques based on utilizing rVSM as an IR model and similar bug report analysis of [BugLocator](https://code.google.com/p/bugcenter/wiki/BugLocator). We perform integrated analysis with structured information of source files, analysis of stack traces in bug reports and analysis of commit log messages.
+Figure (a) and Figure (b) present the overall analysis flow of BLIA for bug localization. [BLIA v1.0](https://github.com/klausyoum/BLIA/wiki/BLIA-v1.0), which is a preliminary version, focused on bug localization at the file level (Figure (a)). Current BLIA v1.5 extends the implementation to the method level. We build our techniques based on rVSM as an IR model and the bug report analysis of BugLocator. During the first phase (Figure (a)) we extend analysis of the comments in bug reports. We add analysis of the difference between two versions to implement bug localization at the method level. We perform integrated analysis of the structured information in source files, analysis of stack traces in bug reports and analysis of commit log messages at the file level. From this phase, the files are ranked according to their integrated suspiciousness score, BliaFileScore. They are also used as input for the second phase of bug localization at the method level. We integrate similarity analysis between methods in ranked files and bug reports, and  analysis of commit log messages at the method level. Finally, the ranked suspicious methods are listed according to their integrated suspiciousness score (BliaMethodScore).
 
 ## Architectural Design of BLIA
 ![Architectural Design of BLIA](https://github.com/klausyoum/BLIA/blob/master/image/ArchDesign-v1.5.png)
