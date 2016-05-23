@@ -68,27 +68,30 @@ For bug localization at the method level, we calculate similarity score (_**MthV
 ### Execution and experiments
 ```
 # Target product to run BLIA
-# Select one target project within ASPECTJ, ECLIPSE, SWT and ZXING
+# Select one target project within ASPECTJ, SWT, ZXING and ECLIPSE
 TARGET_PRODUCT=ZXING
 
+# Bug localization level, FILE or METHOD
+RUN_LEVEL=METHOD
 # Execution configurations
 WORK_DIR=./tmp
-THREAD_COUNT=10
+THREAD_COUNT=30
 OUTPUT_FILE=../Results/output.txt
 			
 # For Zxing
 ZXING_PRODUCT=zxing
-ZXING_SOURCE_DIR=C:/Workspace/Dataset/ZXing-1.6
-ZXING_ALPHA=0.2
-ZXING_BETA=0.2
-ZXING_PAST_DAYS=15
-ZXING_REPO_DIR=C:/GitRepo/zxing/.git
-ZXING_BUG_REPO_FILE=./data/ZXingBugRepository.xml
+ZXING_SOURCE_DIR=/Users/Klaus/git/Dataset/ZXing-1.6
+ZXING_ALPHA=0.4
+ZXING_BETA=0.0
+ZXING_GAMMA=0.5
+ZXING_PAST_DAYS=120
+ZXING_REPO_DIR=/Users/Klaus/git/zxing/.git
+ZXING_BUG_REPO_FILE=./data/ExtendedZXingBugRepository.xml
 ZXING_COMMIT_SINCE=2010-03-01
 ZXING_COMMIT_UNTIL=2010-09-30
 ZXING_CANDIDATE_LIMIT_RATE=0.1
 ```
-1. Check **blp.properties** and **SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment.** Refer to the above sample part of blp.properties. You can change AHPAH, BETA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditional tests.
+1. Check **blp.properties** and **SHOULD modify each PROJECT_SOURCE_DIR and PROJECT_REPO_DIR of your environment.** Refer to the above sample part of blp.properties. You can change AHPAH, BETA, GAMMA, PAST_DAYS and CANDIDATE_LIMIT_RATE to run various conditional tests.
 2. Execute the **main()** function of **edu.skku.selab.blp.BLP**
 3. If you want to run BLIA with variable parameters conditions, you can use **verifyEvaluateBLIAxxx()** in **edu.skku.selab.blp.evaluation.EvaluatorTest**.
 4. To check the result of BLIA's execution, run H2 Console. Then connect the DB.
