@@ -73,6 +73,7 @@ TARGET_PRODUCT=ZXING
 
 # Bug localization level, FILE or METHOD
 RUN_LEVEL=METHOD
+
 # Execution configurations
 WORK_DIR=./tmp
 THREAD_COUNT=30
